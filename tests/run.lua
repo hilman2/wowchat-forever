@@ -159,11 +159,46 @@ do
     check(#c.main.lines, 1, "one manual roll")
     check(c.main.lines[1], roll, "German result with custom range")
     check(c:badge(c.main), "1", "unseen roll")
-    check(#c.group.lines + #c.guild.lines, 0, "rolls only in General")
+    check(#c.group.lines + #c.guild.lines, 0, "solo rolls only in General")
     local en = client({ roll = "%s rolls %d (%d-%d)" })
     en:login()
     en:send("CHAT_MSG_SYSTEM", "Ada rolls 100 (1-100)")
     check(#en.main.lines, 1, "English result")
+end
+
+do
+    local c = client()
+    local roll = "Bärt-Realm würfelt. Ergebnis: 27 (10-50)"
+    c.raid = true
+    c:login()
+    c:select(c.guild)
+    c:send("CHAT_MSG_LOOT", roll)
+    c:send("CHAT_MSG_SYSTEM", roll .. " für [Schwert]")
+    c:send("CHAT_MSG_SYSTEM", "Bärt hat für [Schwert] Bedarf gewählt.")
+    c:send("CHAT_MSG_SYSTEM", c.secret)
+    check(#c.group.lines, 0, "loot and protected system messages stay out of Raid")
+    c:send("CHAT_MSG_SYSTEM", roll)
+    check(c.group.lines[1], roll, "manual roll in Raid while reading Guild")
+    check(#c.main.lines + #c.guild.lines, 0, "no copy of raid roll in General or Guild")
+    check(c:badge(c.group), "1", "only the manual roll increments the Raid badge")
+    check(c:badge(c.main), nil, "raid roll leaves General badge alone")
+    check(c.active, c.guild, "roll does not change tabs")
+    c:select(c.group)
+    c.instance = true
+    c:send("GROUP_ROSTER_UPDATE")
+    c:send("CHAT_MSG_SYSTEM", roll)
+    check(#c.group.lines, 2, "one more roll in an instance raid")
+    check(c:badge(c.group), nil, "visible raid rolls stay read")
+    c.raid, c.instance, c.party = false, false, true
+    c:send("GROUP_ROSTER_UPDATE")
+    c:send("CHAT_MSG_SYSTEM", roll)
+    check(c.main.lines[1], roll, "party rolls go back to General")
+    check(#c.group.lines, 2, "party chat stays free of rolls")
+    c.raid = true
+    c:send("GROUP_ROSTER_UPDATE")
+    c.env.FCF_Close(c.group)
+    c:send("CHAT_MSG_SYSTEM", roll)
+    check(#c.main.lines, 2, "closed Raid tab falls back to General")
 end
 
 do

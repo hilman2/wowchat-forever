@@ -25,8 +25,9 @@ local function onEvent(_, event, ...)
     elseif event == "CHAT_MSG_SYSTEM" then
         local text = ...
         if Chat.isRoll(text) then
-            ChatFrameUtil.DisplaySystemMessageInPrimary(text)
-            Chat.markUnread(DEFAULT_CHAT_FRAME)
+            local frame = IsInRaid() and Chat.windows.group or DEFAULT_CHAT_FRAME
+            ChatFrameUtil.DisplaySystemMessage(frame, text)
+            Chat.markUnread(frame)
         end
     elseif event == "CHAT_MSG_PING" then
         local text, author = ...

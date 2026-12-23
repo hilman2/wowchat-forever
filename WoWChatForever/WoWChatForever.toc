@@ -2,7 +2,7 @@
 ## Title: WoWChat Forever
 ## Notes: Guild chat history, party and raid tabs, unread counts and on-screen pings. /wcf test
 ## Notes-deDE: Gildenverlauf, Gruppen- und Raid-Tab, Zähler für ungelesene Nachrichten und Pings auf dem Bildschirm. /wcf test
-## Version: 0.2.1
+## Version: 0.2.2
 ## IconTexture: Interface\Icons\INV_Letter_15
 ## SavedVariablesPerCharacter: WoWChatForeverDB
 

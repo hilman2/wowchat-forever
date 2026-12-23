@@ -28,7 +28,9 @@ Spielernamen erscheinen im Chat, im Gildenverlauf und bei Pings in der jeweilige
 
 - **Gruppe** öffnet sich beim Beitritt automatisch und heißt im Schlachtzug **Raid**. Der Tab zeigt auch den Instanzchat und Nachrichten der Gruppenleitung. Wenn du gerade tippst, wartet der Wechsel. Beim Verlassen kehrst du zum vorherigen Tab zurück, sofern du noch im Gruppen-Tab bist.
 - **Gilde** zeigt den Gildenchat mit Verlauf. Nachrichten aus dem Offizierschat und dem separaten Discord-Kanal siehst du live.
-- **Allgemein** behält deine normalen Gespräche, Flüsternachrichten und öffentlichen Kanäle. Hier siehst du auch die Ergebnisse von `/roll`. Ein Zähler weist auf Würfe hin, während du einen anderen Tab liest.
+- **Allgemein** behält deine normalen Gespräche, Flüsternachrichten und öffentlichen Kanäle.
+
+Manuelle `/roll`-Ergebnisse erscheinen im Schlachtzug nur im Tab **Raid**. Solo, in einer normalen Gruppe oder bei geschlossenem Raid-Tab siehst du sie in **Allgemein**. Ist der jeweilige Tab im Hintergrund, erhöht jeder Wurf dort den Zähler.
 
 Beute, automatische Beutewürfe, Herstellung, Geld, Erfahrung, Ruf und gewöhnliche Systemmeldungen bleiben in diesen drei Tabs ausgeblendet. Andere Chatfenster, das Kampflog und Beute-Addons wie RollMonitor behalten ihre eigenen Meldungen.
 

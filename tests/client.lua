@@ -41,6 +41,7 @@ local function subscriptions(env)
         local filter
         env.ChatFrameUtil = {
             AddSenderNameFilter = function(fn) filter = fn end,
+            DisplaySystemMessage = function(frame, text) frame:AddMessage(text) end,
             GetDecoratedSenderName = function(event, ...)
                 local name = select(2, ...)
                 if filter then return filter(event, name, ...) or name end
@@ -185,6 +186,7 @@ return function(options)
         frame.id, frame.isDocked, frame.name, frame.savedTitle = id, true, title, title
         frame.editBox, frame.lines, frame.messageTypeList = object(), {}, {}
         frame.limit, frame.offset = 128, 0
+        function frame:AddMessage(text) table.insert(self.lines, text) end
         function frame:GetMaxLines() return self.limit end
         function frame:SetMaxLines(limit) self.limit = limit end
         function frame:GetNumMessages() return #self.lines end
