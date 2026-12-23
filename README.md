@@ -25,10 +25,16 @@ Die Ping-Anzeige reagiert auf Meldungen des WoW-Ping-Systems, etwa „Angreifen�
 ## Im Chat
 
 - **Gruppe** öffnet sich beim Beitritt automatisch und heißt im Schlachtzug **Raid**. Der Tab zeigt auch den Instanzchat und Nachrichten der Gruppenleitung. Wenn du gerade tippst, wartet der Wechsel. Beim Verlassen kehrst du zum vorherigen Tab zurück, sofern du noch im Gruppen-Tab bist.
-- **Gilde** zeigt den Gilden- und Offizierschat sowie den verknüpften Gilden-Discord-Chat.
+- **Gilde** zeigt den Gildenchat mit Verlauf. Nachrichten aus dem Offizierschat und dem separaten Discord-Kanal siehst du live.
 - **Allgemein** behält deine normalen Gespräche, Flüsternachrichten und öffentlichen Kanäle. Hier siehst du auch die Ergebnisse von `/roll`. Ein Zähler weist auf Würfe hin, während du einen anderen Tab liest.
 
 Beute, automatische Beutewürfe, Herstellung, Geld, Erfahrung, Ruf und gewöhnliche Systemmeldungen bleiben in diesen drei Tabs ausgeblendet. Andere Chatfenster, das Kampflog und Beute-Addons wie RollMonitor behalten ihre eigenen Meldungen.
+
+## Verpasste Gildennachrichten lesen
+
+Nach dem Einloggen oder `/reload` siehst du in **Gilde** auch Nachrichten aus deiner Offline-Zeit. Das Gildenfenster kann geschlossen bleiben. Nachgeladene Beiträge tragen das ursprüngliche Datum und die Uhrzeit. Der rote Zähler zählt nur neu eintreffende Nachrichten.
+
+Scrolle im Tab nach oben, um ältere Beiträge zu laden. Wie weit der Verlauf zurückreicht, hängt davon ab, welche Nachrichten WoW noch bereitstellt. Der Tab hat standardmäßig Platz für 5.000 Zeilen. Das Addon speichert keine Chattexte auf der Festplatte.
 
 ## NPC-Dialoge ein- und ausschalten
 

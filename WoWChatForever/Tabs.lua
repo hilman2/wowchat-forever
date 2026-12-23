@@ -117,6 +117,7 @@ local function onClose(frame, fallback)
     for key, window in pairs(windows) do
         if window == closed then
             Chat.markRead(window)
+            if key == "guild" then Chat.stopGuildHistory() end
             Chat.releaseWindow(key, window)
             windows[key] = nil
             WoWChatForeverDB[key] = nil
@@ -139,6 +140,7 @@ function Chat.setup()
         if dock == GENERAL_CHAT_DOCK then
             Chat.markRead(frame)
             setChannel(frame)
+            if frame == windows.guild then Chat.refreshGuildHistory() end
         end
     end)
     EventRegistry:RegisterCallback("ChatFrame.OnEditBoxFocusLost", function()

@@ -11,8 +11,11 @@ local function onEvent(_, event, ...)
             Chat.updateDialogue()
             Chat.updateGroup()
         end
+        Chat.refreshGuildHistory()
     elseif not ready then
         return
+    elseif Chat.historyEvents[event] then
+        Chat.refreshGuildHistory(event, ...)
     elseif event == "UPDATE_CHAT_WINDOWS" then
         Chat.refresh()
     elseif event == "ZONE_CHANGED_NEW_AREA" then
@@ -28,6 +31,9 @@ local function onEvent(_, event, ...)
     elseif event == "CHAT_MSG_PING" then
         Chat.showPing(...)
     else
+        if event == "CHAT_MSG_GUILD" or event == "CHAT_MSG_GUILD_DISCORD" then
+            Chat.guildMessageReceived()
+        end
         local author = select(2, ...)
         local guid = select(12, ...)
         local hidden = select(16, ...)
@@ -46,6 +52,9 @@ events:RegisterEvent("GROUP_JOINED")
 events:RegisterEvent("GROUP_LEFT")
 events:RegisterEvent("CHAT_MSG_SYSTEM")
 events:RegisterEvent("CHAT_MSG_PING")
+for event in pairs(Chat.historyEvents) do
+    events:RegisterEvent(event)
+end
 for event in pairs(Chat.routes) do
     events:RegisterEvent(event)
 end

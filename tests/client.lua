@@ -137,6 +137,17 @@ return function(options)
         for k, v in pairs(env.ChatFrameMixin) do frame[k] = v end
         frame.id, frame.isDocked, frame.name, frame.savedTitle = id, true, title, title
         frame.editBox, frame.lines, frame.messageTypeList = object(), {}, {}
+        frame.limit, frame.offset = 128, 0
+        function frame:GetMaxLines() return self.limit end
+        function frame:SetMaxLines(limit) self.limit = limit end
+        function frame:GetNumMessages() return #self.lines end
+        function frame:GetScrollOffset() return self.offset end
+        function frame:AddOnDisplayRefreshedCallback(fn) self.refreshed = fn end
+        function frame:Clear() self.lines, self.offset = {}, 0 end
+        function frame:BackFillMessage(text)
+            assert(#self.lines < self.limit, "history displaced a live line")
+            table.insert(self.lines, 1, text)
+        end
         frame.editBox.sticky = "SAY"
         frame:RegisterEvent("CHAT_MSG_CHANNEL")
         frame:RegisterEvent("CHAT_SERVER_DISCONNECTED")
@@ -217,11 +228,15 @@ return function(options)
         self:send("PLAYER_ENTERING_WORLD", true, false)
         self.group, self.guild = self.addon.windows.group, self.addon.windows.guild
     end
+    function c:tick()
+        local timers = self.timers
+        self.timers = {}
+        for _, fn in ipairs(timers) do fn() end
+    end
     function c:endEdit()
         self.focusLost()
         self.editing = nil
-        for _, fn in ipairs(self.timers) do fn() end
-        self.timers = {}
+        self:tick()
     end
     c:select(c.main)
     c.addon = {}

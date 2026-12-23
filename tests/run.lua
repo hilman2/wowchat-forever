@@ -221,4 +221,6 @@ do
     check(changed.group.id, 6, "replace only the missing group tab")
 end
 
+dofile("tests/history.lua")(client, check)
+
 print(("WoWChat Forever: %d checks passed"):format(passed))
