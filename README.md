@@ -6,8 +6,6 @@ WoWChat Forever ergänzt den Chat von WoW Forever 1.60.1 um **Gruppe** und **Gil
 
 ## Mit WowUp installieren
 
-Solange das Repository privat ist, benötigt WowUp GitHub-Zugriff. Trage unter [Einstellungen → Addons → Persönliches GitHub-Zugriffstoken](https://wowup.io/guide/options/addons) ein Token mit [Lesezugriff auf den Repository-Inhalt](https://docs.github.com/en/rest/releases/releases#list-releases) ein.
-
 1. Wähle in WowUp **WoW Forever** und öffne **Addons installieren → Mit URL installieren**.
 2. Füge `https://github.com/hilman2/wowchat-forever` ein. Über diesen [Repository-Link kann WowUp nach Updates suchen](https://wowup.io/guide/get-addons/overview).
 3. Klicke auf **Importieren** und dann auf **Installieren**. Starte WoW neu.
