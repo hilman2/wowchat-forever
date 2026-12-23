@@ -4,12 +4,25 @@
 
 WoWChat Forever ergänzt den Chat von WoW Forever 1.60.1 um **Gruppe** und **Gilde**. Eine rote Zahl zeigt ungelesene Nachrichten an. Beim Öffnen des Tabs verschwindet sie.
 
-## Installieren
+## Mit WowUp installieren
+
+Solange das Repository privat ist, benötigt WowUp GitHub-Zugriff. Trage unter [Einstellungen → Addons → Persönliches GitHub-Zugriffstoken](https://wowup.io/guide/options/addons) ein Token mit [Lesezugriff auf den Repository-Inhalt](https://docs.github.com/en/rest/releases/releases#list-releases) ein.
+
+1. Wähle in WowUp **WoW Forever** und öffne **Addons installieren → Mit URL installieren**.
+2. Füge `https://github.com/hilman2/wowchat-forever` ein. Über diesen [Repository-Link kann WowUp nach Updates suchen](https://wowup.io/guide/get-addons/overview).
+3. Klicke auf **Importieren** und dann auf **Installieren**. Starte WoW neu.
+
+## Von Hand installieren
 
 1. Lade das ZIP mit der Endung `-forever.zip` aus dem [aktuellen Release](https://github.com/hilman2/wowchat-forever/releases/latest) herunter.
 2. Schließe WoW und entpacke das ZIP in `World of Warcraft\_forever_\Interface\AddOns\`. Aus dem Quellcode kannst du auch direkt den Ordner `WoWChatForever` dorthin kopieren.
 3. Prüfe, dass `AddOns\WoWChatForever\WoWChatForever.toc` vorhanden ist. Starte das Spiel und melde dich an.
-4. Gib `/wcf test` ein. Nur du siehst den Beispielping oberhalb der Schlachtzugswarnungen.
+
+## Pings testen
+
+Gib `/wcf test` ein. Nur du siehst den Beispielping oberhalb der Schlachtzugswarnungen.
+
+Die Ping-Anzeige reagiert auf Meldungen des WoW-Ping-Systems, etwa „Angreifen“ oder „Unterstützen“. Ein einfacher Minikarten-Klick löst keine zusätzliche Meldung aus.
 
 ## Im Chat
 
@@ -28,5 +41,4 @@ Mit `/wcf npc` wechselst du zu reinem Spielerchat. Wiederhole den Befehl, um die
 ## Hinweise
 
 - Das Addon braucht zwei freie Chatfenster. Schließt du einen der neuen Tabs, wird er beim nächsten `/reload` wieder angelegt. Nach dem Deaktivieren des Addons kannst du übrig gebliebene Tabs per Rechtsklick schließen.
-- Die Ping-Anzeige reagiert auf Meldungen des WoW-Ping-Systems, etwa „Angreifen“ oder „Unterstützen“. Ein einfacher Minikarten-Klick löst keine zusätzliche Meldung aus.
 - Wenn WoW den Inhalt einer Systemmeldung vor Addons schützt, kann WoWChat Forever darin keinen manuellen Wurf erkennen.
