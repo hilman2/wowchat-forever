@@ -24,6 +24,8 @@ Die Ping-Anzeige reagiert auf Meldungen des WoW-Ping-Systems, etwa „Angreifen�
 
 ## Im Chat
 
+Spielernamen erscheinen im Chat, im Gildenverlauf und bei Pings in der jeweiligen Klassenfarbe. Der Nachrichtentext behält seine normale Farbe. Ist die Klasse unbekannt oder schützt WoW den Namen, bleibt die ursprüngliche Darstellung erhalten.
+
 - **Gruppe** öffnet sich beim Beitritt automatisch und heißt im Schlachtzug **Raid**. Der Tab zeigt auch den Instanzchat und Nachrichten der Gruppenleitung. Wenn du gerade tippst, wartet der Wechsel. Beim Verlassen kehrst du zum vorherigen Tab zurück, sofern du noch im Gruppen-Tab bist.
 - **Gilde** zeigt den Gildenchat mit Verlauf. Nachrichten aus dem Offizierschat und dem separaten Discord-Kanal siehst du live.
 - **Allgemein** behält deine normalen Gespräche, Flüsternachrichten und öffentlichen Kanäle. Hier siehst du auch die Ergebnisse von `/roll`. Ein Zähler weist auf Würfe hin, während du einen anderen Tab liest.

@@ -221,6 +221,35 @@ do
     check(changed.group.id, 6, "replace only the missing group tab")
 end
 
+do
+    local function sender(c, event, name, guid, discord)
+        return c.env.ChatFrameUtil.GetDecoratedSenderName("CHAT_MSG_" .. event,
+            "Hallo", name, "", "", "", "", 0, 1, "", 0, 15, guid, 0, false, discord)
+    end
+    local c = client({ classColors = "1" })
+    c:login()
+    local mage = "|cff3fc7ebBert-Realm|r"
+    local druid = "|cffff7c0aEva|r"
+    for kind in ([[GUILD OFFICER PARTY PARTY_LEADER RAID RAID_LEADER RAID_WARNING INSTANCE_CHAT
+        INSTANCE_CHAT_LEADER SAY YELL CHANNEL WHISPER WHISPER_INFORM EMOTE TEXT_EMOTE]]):gmatch("%S+") do
+        check(sender(c, kind, "Bert-Realm", "Player-2"), mage, "sender class with native colors off in " .. kind)
+    end
+    check(sender(c, "GUILD", "Eva", "Player-3"), druid, "resolve class from an active unit")
+    check(sender(c, "GUILD", "Ben", "Player-4"), "Ben", "unknown player")
+    check(sender(c, "RAID", "Ben", c.secret), "Ben", "protected GUID")
+    check(sender(c, "RAID", c.secret, "Player-2"), c.secret, "protected sender")
+    check(sender(c, "MONSTER_PARTY", "Eva", "Creature-3"), "Eva", "NPC stays uncolored")
+    check(sender(c, "GUILD", mage, "Player-2"), mage, "already decorated sender")
+    c.env.Enum = { DiscordDisplayNameType = { GlobalName = 1 } }
+    local discord = { userID = 123, lastOnlineGUID = "Player-3", lastOnlineName = "Eva" }
+    check(sender(c, "GUILD_DISCORD", "Eva", "", discord), druid, "linked Discord character")
+    c:message("CHAT_MSG_PING", "Eva", "Player-3")
+    check(c.rows[1].label.text, druid .. ": Hallo", "only the ping sender has a class color")
+    local native = client({ classColors = "0" })
+    native:login()
+    check(sender(native, "GUILD", "Bert-Realm", "Player-2"), mage, "no double color with native colors on")
+end
+
 dofile("tests/history.lua")(client, check)
 
 print(("WoWChat Forever: %d checks passed"):format(passed))

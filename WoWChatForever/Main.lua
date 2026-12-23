@@ -29,7 +29,8 @@ local function onEvent(_, event, ...)
             Chat.markUnread(DEFAULT_CHAT_FRAME)
         end
     elseif event == "CHAT_MSG_PING" then
-        Chat.showPing(...)
+        local text, author = ...
+        Chat.showPing(text, author, select(12, ...))
     else
         if event == "CHAT_MSG_GUILD" or event == "CHAT_MSG_GUILD_DISCORD" then
             Chat.guildMessageReceived()
@@ -64,7 +65,7 @@ SlashCmdList.WOWCHATFOREVER = function(command)
     local de = GetLocale() == "deDE"
     local action = command:lower():match("^%s*(.-)%s*$")
     if action == "test" then
-        Chat.showPing(PING_SUBJECT_TYPE_ASSIST_POINT, UnitName("player"))
+        Chat.showPing(PING_SUBJECT_TYPE_ASSIST_POINT, UnitName("player"), UnitGUID("player"))
     elseif action == "npc" and ready then
         WoWChatForeverDB.hideNPC = not WoWChatForeverDB.hideNPC
         Chat.updateDialogue()

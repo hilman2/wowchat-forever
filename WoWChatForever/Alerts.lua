@@ -77,7 +77,7 @@ end
 
 local latest, previous
 
-function Chat.showPing(text, author)
+function Chat.showPing(text, author, guid)
     previous, latest = latest, previous or makePing()
     if previous then
         previous:ClearAllPoints()
@@ -86,9 +86,7 @@ function Chat.showPing(text, author)
     latest.animation:Stop()
     latest:ClearAllPoints()
     latest:SetPoint("BOTTOM", RaidWarningFrame, "TOP", 0, 0)
-    -- WoW may protect both fields during combat. Pass them straight to the
-    -- font string so the client renders the sender and the native ping icon.
-    latest.label:SetFormattedText(CHAT_PING_GET .. "%s", author, text)
+    latest.label:SetFormattedText(CHAT_PING_GET .. "%s", Chat.colorName(author, guid), text)
     latest:Show()
     latest.animation:Play()
 end

@@ -85,6 +85,39 @@ end
 return function(client, check)
     do
         local c = guildClient(client)
+        c.complete = true
+        c.cache = { line(1), line(2), line(3), line(4), line(5), line(6) }
+        c.cache[1].author.classID = 11
+        c.cache[2].author.guid = "Player-2"
+        c.cache[3].author.memberId = 24
+        c.cache[4].author.classID = c.secret
+        c.cache[4].author.guid = c.secret
+        c.cache[5].author.memberId = 25
+        c.cache[6].author.discordInfo = { fromDiscord = true, lastOnlineGUID = "Player-3" }
+        c.env.ChatFrameUtil.GetNameForDiscordMessage = function() return "Eva" end
+        c.env.ChatFrameUtil.FormatDiscordMessage = function(_, text) return text end
+        c.env.C_Club.GetMemberInfo = function(club, member)
+            if member == 25 then return { guid = "Player-2" } end
+            assert(club == c.club and member == 24)
+            return { classID = 11 }
+        end
+        c.env.GetPlayerCommunityLink = function(name, display)
+            return "|HplayerCommunity:" .. name .. "|h" .. display .. "|h"
+        end
+        c:login()
+        local function linked(i)
+            return c.guild.lines[i]:match("%[Gilde%] (.*)")
+        end
+        check(linked(1), "|HplayerCommunity:Bert|h[|cffff7c0aBert|r]|h: Nachricht 1", "offline class and raw link target")
+        check(linked(2), "|HplayerCommunity:Bert|h[|cff3fc7ebBert|r]|h: Nachricht 2", "history GUID fallback")
+        check(linked(3), "|HplayerCommunity:Bert|h[|cffff7c0aBert|r]|h: Nachricht 3", "guild member class fallback")
+        check(linked(4), "|HplayerCommunity:Bert|h[Bert]|h: Nachricht 4", "protected class data leaves the link intact")
+        check(linked(5), "|HplayerCommunity:Bert|h[|cff3fc7ebBert|r]|h: Nachricht 5", "member GUID fallback")
+        check(linked(6), "|cffff7c0aEva|r: Nachricht 6", "linked Discord character in guild history")
+    end
+
+    do
+        local c = guildClient(client)
         c:login()
         check(#c.requests, 1, "ask for offline messages before opening the guild tab")
         c:send("CLUB_STREAMS_LOADED", c.club)

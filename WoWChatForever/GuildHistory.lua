@@ -28,6 +28,21 @@ local function newestMessage()
     end
 end
 
+local function guildName(author)
+    local classID, guid = author.classID, author.guid
+    -- Older posts can carry just a member ID, even when the guild roster
+    -- already knows the character's class.
+    if not issecretvalue(classID) and not classID
+        and not issecretvalue(author.memberId) and author.memberId then
+        local member = C_Club.GetMemberInfo(history.club, author.memberId)
+        if member then
+            classID = member.classID
+            if not issecretvalue(guid) and not guid then guid = member.guid end
+        end
+    end
+    return Chat.colorName(author.name, guid, classID)
+end
+
 local function prepend(frame, message)
     local author, text, id = message.author, message.content, message.messageId
     if message.destroyed or issecretvalue(text) or issecretvalue(author.name) then return end
@@ -35,9 +50,10 @@ local function prepend(frame, message)
     local name = author.name or UNKNOWN
     if author.discordInfo and author.discordInfo.fromDiscord then
         name = ChatFrameUtil.GetNameForDiscordMessage(author.discordInfo)
+        name = Chat.colorName(name, author.discordInfo.lastOnlineGUID)
         text = ChatFrameUtil.FormatDiscordMessage(author.discordInfo, text)
     elseif author.name then
-        name = GetPlayerCommunityLink(name, "[" .. name .. "]", history.club, history.stream, id.epoch, id.position)
+        name = GetPlayerCommunityLink(name, "[" .. guildName(author) .. "]", history.club, history.stream, id.epoch, id.position)
     end
     local stamp = date("%d.%m. %H:%M", math.floor(id.epoch / 1000000))
     local color = ChatTypeInfo.GUILD

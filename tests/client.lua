@@ -1,5 +1,5 @@
 -- Launch a fresh character for each scenario. With WOW_UI_ADDONS set, use the
--- Forever client's actual message groups and subscription methods.
+-- Forever client's actual chat subscriptions, name formatter and filter registry.
 local function subscriptions(env)
     local dir = os.getenv("WOW_UI_ADDONS")
     if dir then
@@ -20,7 +20,33 @@ local function subscriptions(env)
         loadUI("Shared/ChatTypeInfoConstants.lua")
         loadUI("Mainline/ChatTypeInfoConstantsOverride.lua")
         loadUI("Shared/ChatFrame.lua")
+        env.ChatFrameConstants = { MaxRememberedWhisperTargets = 2 }
+        env.canaccessvalue = function(value) return not env.issecretvalue(value) end
+        env.securecallfunction = function(fn, ...) return fn(...) end
+        env.SecureTypes = {
+            CreateSecureMap = function() return {} end,
+            CreateSecureArray = function()
+                return {
+                    FindInTableIf = function(self, predicate)
+                        for k, v in ipairs(self) do if predicate(v) then return k end end
+                    end,
+                    Insert = table.insert,
+                    Enumerate = ipairs,
+                }
+            end,
+        }
+        loadUI("Shared/ChatFrameUtil.lua")
+        loadUI("Shared/ChatFrameFilters.lua")
     else
+        local filter
+        env.ChatFrameUtil = {
+            AddSenderNameFilter = function(fn) filter = fn end,
+            GetDecoratedSenderName = function(event, ...)
+                local name = select(2, ...)
+                if filter then return filter(event, name, ...) or name end
+                return name
+            end,
+        }
         local groups = {
             PARTY = { "CHAT_MSG_PARTY", "CHAT_MSG_MONSTER_PARTY" },
             GUILD = { "CHAT_MSG_GUILD", "GUILD_MOTD" },
@@ -58,6 +84,10 @@ local function subscriptions(env)
     end
 end
 
+local function classColor(hex)
+    return { WrapTextInColorCode = function(_, text) return "|c" .. hex .. text .. "|r" end }
+end
+
 return function(options)
     options = options or {}
     local c = { frames = {}, rows = {}, badges = {}, timers = {}, secret = {}, opened = 0 }
@@ -69,7 +99,24 @@ return function(options)
         RANDOM_ROLL_RESULT = options.roll or "%1$s würfelt. Ergebnis: %2$d (%3$d-%4$d)",
         WoWChatForeverDB = options.saved,
         GetLocale = function() return "deDE" end,
-        GetCVar = function(name) assert(name == "chatStyle") return options.style or "im" end,
+        GetCVar = function(name)
+            if name == "chatClassColorOverride" then return options.classColors or "1" end
+            assert(name == "chatStyle")
+            return options.style or "im"
+        end,
+        C_ChatInfo = { IsTimerunningPlayer = function() return false end },
+        RAID_CLASS_COLORS = { MAGE = classColor("ff3fc7eb"), DRUID = classColor("ffff7c0a") },
+        C_CreatureInfo = { GetClassInfo = function(id)
+            assert(id ~= c.secret)
+            if id == 11 then return { classFile = "DRUID" } end
+        end },
+        GetPlayerInfoByGUID = function(guid)
+            if guid == "Player-2" then return "Magier", "MAGE" end
+        end,
+        UnitClassFromGUID = function(guid)
+            assert(guid ~= c.secret)
+            if guid == "Player-3" then return "Druide", "DRUID" end
+        end,
         IsInInstance = function() return c.zone ~= nil, c.zone or "none" end,
         IsInGroup = function(category)
             if category == 2 then return c.instance end
@@ -163,10 +210,8 @@ return function(options)
     for id, name in pairs(options.existing or {}) do chatFrame(id, name) end
     c:loadSettings()
     env.DEFAULT_CHAT_FRAME = c.main
-    env.ChatFrameUtil = {
-        GetActiveWindow = function() return c.editing end,
-        DisplaySystemMessageInPrimary = function(text) table.insert(c.main.lines, text) end,
-    }
+    function env.ChatFrameUtil.GetActiveWindow() return c.editing end
+    function env.ChatFrameUtil.DisplaySystemMessageInPrimary(text) table.insert(c.main.lines, text) end
     function env.GetChatWindowInfo(id) return c.frames[id].savedTitle end
     function env.FCF_IsChatWindowIndexReserved(id) return id <= 3 end
     function env.FCF_IsChatWindowIndexActive(id) return c.frames[id] ~= nil end
